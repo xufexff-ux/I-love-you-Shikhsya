@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love, Shikshya ❤️</title>
+    <!-- Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Great+Vibes&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #fff0f3;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+            max-width: 450px;
+            width: 90%;
+            z-index: 10;
+        }
+
+        .photo-frame {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 6px solid #ff4d6d;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            color: #ff4d6d;
+            font-size: 3rem;
+            margin: 10px 0;
+        }
+
+        p {
+            color: #444;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 40px; /* Space between buttons */
+            margin-top: 20px;
+            position: relative;
+        }
+
+        button {
+            padding: 15px 45px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.2s;
+            min-width: 120px;
+        }
+
+        /* YES BUTTON - GREEN - LEFT */
+        #yesBtn {
+            background-color: #28a745;
+            color: white;
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+        }
+
+        /* NO BUTTON - RED - RIGHT */
+        #noBtn {
+            background-color: #dc3545;
+            color: white;
+            box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3);
+            position: relative; /* Set to absolute via JS when moving */
+            z-index: 1000;
+        }
+
+        #success-content {
+            display: none;
+        }
+
+        .heart-emoji {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Romantic Background Music -->
+    <audio id="loveMusic" loop>
+        <source src="https://www.chosic.com/wp-content/uploads/2021/05/Enthusiast.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container" id="mainCard">
+        <div id="ask-content">
+            <div class="photo-frame">
+                <!-- Her Photo -->
+                <img src="https://imgbs.com/uploads/shikhsya-2963e0f7.jpg" alt="Shikhsya">
+            </div>
+            <h1>Hi Shikshya... ❤️</h1>
+            <p>Prince has a question for you...<br><b>Will you be mine forever?</b></p>
+            
+            <div class="buttons">
+                <!-- YES is on the LEFT -->
+                <button id="yesBtn" onclick="celebrate()">Yes</button>
+                <!-- NO is on the RIGHT -->
+                <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">No</button>
+            </div>
+        </div>
+
+        <div id="success-content">
+            <div class="heart-emoji">💖</div>
+            <h1>I Love You So Much!</h1>
+            <p>You've made me the happiest person in the world, Shikshya! <br> Love, Prince.</p>
+            <div class="photo-frame" style="border-color: #28a745; width: 120px; height: 120px;">
+                <img src="https://imgbs.com/uploads/shikhsya-2963e0f7.jpg" alt="Shikhsya">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const music = document.getElementById('loveMusic');
+
+        // Function to make "No" button run away
+        function moveButton() {
+            // Change position to fixed so it can move anywhere on screen
+            noBtn.style.position = 'fixed';
+            
+            // Random numbers for X and Y axis
+            // Keeping it slightly away from the edges
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 40) + 20;
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 40) + 20;
+            
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        // Function for "Yes" click
+        function celebrate() {
+            // Hide the question, show the success message
+            document.getElementById('ask-content').style.display = 'none';
+            document.getElementById('success-content').style.display = 'block';
+            
+            // Try to play music
+            music.play().catch(error => {
+                console.log("Music couldn't autoplay, but Yes was clicked!");
+            });
+
+            // Beautiful Heart Confetti Animation
+            var duration = 15 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) {
+              return Math.random() * (max - min) + min;
+            }
+
+            var interval = setInterval(function() {
+              var timeLeft = animationEnd - Date.now();
+
+              if (timeLeft <= 0) {
+                return clearInterval(interval);
+              }
+
+              var particleCount = 50 * (timeLeft / duration);
+              // since particles fall down, start a bit higher than random
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+        }
+    </script>
+</body>
+  </html>
